@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --color-linen: #F5F4EF;
+    --color-forest: #202B28;
+    --color-sage: #65716B;
+    --color-warmborder: #DDE1D9;
+    --color-terracotta: #B64726;
+    --color-wikrama-light: #FEF9C3;
+    --color-wikrama: #FEF08A;
+    --color-wikrama-gold: #CA8A04;
+    --color-wikrama-dark: #854D0E;
+}
+
+@layer base {
+    body {
+        background-color: #F5F4EF;
+        color: #202B28;
+        font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+    }
+}

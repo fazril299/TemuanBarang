@@ -1,0 +1,152 @@
+<svg width="1440" height="960" viewBox="0 0 1440 960" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .font-title { font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; font-weight: 700; fill: #0F172A; }
+      .font-sub { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; font-weight: 500; fill: #475569; }
+      .font-label { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; font-weight: 600; font-size: 11px; }
+      .font-btn { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; font-weight: 700; font-size: 13px; fill: #FFFFFF; }
+    </style>
+    <filter id="soft-shadow" x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.05" />
+    </filter>
+  </defs>
+
+  <!-- CANVAS BACKGROUND -->
+  <rect width="1440" height="960" fill="#F8FAFC"/>
+
+  <!-- TOP APP BAR -->
+  <rect x="0" y="0" width="1440" height="72" fill="#FFFFFF"/>
+  <line x1="0" y1="72" x2="1440" y2="72" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- LOGO & BRAND -->
+  <g transform="translate(48, 16)">
+    <rect width="40" height="40" rx="12" fill="#4F46E5"/>
+    <circle cx="18" cy="18" r="6" stroke="#FFFFFF" stroke-width="2.2" fill="none"/>
+    <line x1="22.5" y1="22.5" x2="27" y2="27" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="52" y="22" class="font-title" font-size="18">TemuBarang</text>
+    <text x="52" y="35" class="font-sub" font-size="11">Sistem Informasi Kehilangan &amp; Temuan</text>
+  </g>
+
+  <!-- NAV LINKS -->
+  <g transform="translate(520, 26)">
+    <rect x="-12" y="-6" width="76" height="32" rx="16" fill="#EEF2FF"/>
+    <text x="0" y="15" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="13" fill="#4F46E5">Beranda</text>
+    <text x="100" y="15" font-family="'Plus Jakarta Sans', sans-serif" font-weight="500" font-size="13" fill="#475569">Katalog</text>
+    <text x="180" y="15" font-family="'Plus Jakarta Sans', sans-serif" font-weight="500" font-size="13" fill="#475569">Smart Match</text>
+    <text x="290" y="15" font-family="'Plus Jakarta Sans', sans-serif" font-weight="500" font-size="13" fill="#475569">Riwayat</text>
+    <text x="380" y="15" font-family="'Plus Jakarta Sans', sans-serif" font-weight="500" font-size="13" fill="#475569">Admin Panel</text>
+  </g>
+
+  <!-- USER BADGE -->
+  <g transform="translate(1260, 16)">
+    <circle cx="130" cy="20" r="18" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="123" y="25" font-family="'Outfit', sans-serif" font-weight="700" font-size="12" fill="#4F46E5">GB</text>
+    <text x="110" y="16" text-anchor="end" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="12" fill="#0F172A">Gabriel</text>
+    <text x="110" y="28" text-anchor="end" font-family="'Plus Jakarta Sans', sans-serif" font-weight="500" font-size="10" fill="#94A3B8">Siswa • SMKN 1</text>
+  </g>
+
+  <!-- HERO SECTION CONTAINER -->
+  <rect x="48" y="104" width="1344" height="340" rx="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- HERO BADGE -->
+  <g transform="translate(96, 140)">
+    <rect width="210" height="28" rx="14" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+    <circle cx="16" cy="14" r="4" fill="#4F46E5"/>
+    <text x="28" y="18" class="font-label" fill="#4F46E5">Portal Resmi Barang Sekolah</text>
+  </g>
+
+  <!-- HERO TEXT -->
+  <g transform="translate(96, 195)">
+    <text x="0" y="32" class="font-title" font-size="34">Kehilangan Barang di Sekolah?</text>
+    <text x="0" y="74" class="font-title" font-size="34" fill="#4F46E5">Temukan &amp; Klaim Kembali dengan Aman.</text>
+    <text x="0" y="112" class="font-sub" font-size="14">Sistem pencatatan resmi untuk barang hilang dan barang temuan di lingkungan sekolah.</text>
+    <text x="0" y="132" class="font-sub" font-size="14">Cari barang, verifikasi kepemilikan transparan, dan pantau serah-terima secara realtime.</text>
+  </g>
+
+  <!-- HERO SEARCH INPUT -->
+  <g transform="translate(96, 360)">
+    <rect width="520" height="54" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <circle cx="28" cy="27" r="7" stroke="#94A3B8" stroke-width="2" fill="none"/>
+    <line x1="33" y1="32" x2="38" y2="37" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+    <text x="48" y="32" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" fill="#94A3B8">Cari nama barang (contoh: Tumbler Corkcicle, Jam Casio, Jaket)...</text>
+    <rect x="410" y="7" width="102" height="40" rx="12" fill="#4F46E5"/>
+    <text x="432" y="31" class="font-btn">Cari</text>
+  </g>
+
+  <!-- CTA BUTTONS -->
+  <g transform="translate(640, 360)">
+    <rect width="210" height="54" rx="16" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1.5"/>
+    <circle cx="26" cy="27" r="4" fill="#F43F5E"/>
+    <text x="40" y="32" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="13" fill="#E11D48">+ Lapor Kehilangan</text>
+
+    <rect x="226" y="0" width="200" height="54" rx="16" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+    <circle cx="252" cy="27" r="4" fill="#10B981"/>
+    <text x="266" y="32" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="13" fill="#059669">+ Lapor Temuan</text>
+  </g>
+
+  <!-- SECTION TITLE -->
+  <g transform="translate(48, 480)">
+    <text x="0" y="24" class="font-title" font-size="22">Feed Laporan Terbaru</text>
+    <text x="0" y="44" class="font-sub" font-size="12">Daftar barang temuan dan kehilangan yang telah diverifikasi petugas</text>
+  </g>
+
+  <!-- CARD 1 (FOUND) -->
+  <g transform="translate(48, 540)">
+    <rect width="426" height="370" rx="24" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <!-- Image Box -->
+    <rect x="0" y="0" width="426" height="190" rx="24" fill="#EEF2F6"/>
+    <rect x="18" y="18" width="96" height="26" rx="13" fill="#10B981"/>
+    <text x="32" y="35" class="font-label" fill="#FFFFFF">DITEMUKAN</text>
+    <rect x="122" y="18" width="115" height="26" rx="13" fill="#FFFFFF" fill-opacity="0.9"/>
+    <text x="134" y="35" class="font-label" fill="#334155">Alat Tulis &amp; Buku</text>
+    
+    <!-- Content -->
+    <text x="24" y="226" class="font-title" font-size="16">Buku Catatan Hitam Bergaris Muji</text>
+    <text x="24" y="250" class="font-sub" font-size="12">Ditemukan di bangku belakang Lab Komputer 2.</text>
+    <text x="24" y="268" class="font-sub" font-size="12">Kondisi sampul rapi dengan stiker kucing di kanan.</text>
+
+    <line x1="24" y1="298" x2="402" y2="298" stroke="#F1F5F9" stroke-width="1"/>
+    <text x="24" y="332" class="font-sub" font-size="11">📍 Lab Komputer 2</text>
+    <text x="330" y="332" class="font-sub" font-size="11">24 Nov 2026</text>
+  </g>
+
+  <!-- CARD 2 (LOST) -->
+  <g transform="translate(506, 540)">
+    <rect width="426" height="370" rx="24" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <!-- Image Box -->
+    <rect x="0" y="0" width="426" height="190" rx="24" fill="#FEE2E2"/>
+    <rect x="18" y="18" width="102" height="26" rx="13" fill="#F43F5E"/>
+    <text x="30" y="35" class="font-label" fill="#FFFFFF">KEHILANGAN</text>
+    <rect x="128" y="18" width="100" height="26" rx="13" fill="#FFFFFF" fill-opacity="0.9"/>
+    <text x="140" y="35" class="font-label" fill="#334155">Botol Minum</text>
+
+    <!-- Content -->
+    <text x="24" y="226" class="font-title" font-size="16">Tumbler Hydro Flask Matte Sage Green</text>
+    <text x="24" y="250" class="font-sub" font-size="12">Tertinggal di dekat tribun Lapangan Basket saat</text>
+    <text x="24" y="268" class="font-sub" font-size="12">jam olahraga kelas XI. Ada gantungan tali paracord.</text>
+
+    <line x1="24" y1="298" x2="402" y2="298" stroke="#F1F5F9" stroke-width="1"/>
+    <text x="24" y="332" class="font-sub" font-size="11">📍 Lapangan Basket</text>
+    <text x="330" y="332" class="font-sub" font-size="11">23 Nov 2026</text>
+  </g>
+
+  <!-- CARD 3 (SMART MATCH 95%) -->
+  <g transform="translate(964, 540)">
+    <rect width="426" height="370" rx="24" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+    <!-- Image Box -->
+    <rect x="0" y="0" width="426" height="190" rx="24" fill="#E0E7FF"/>
+    <rect x="18" y="18" width="96" height="26" rx="13" fill="#10B981"/>
+    <text x="32" y="35" class="font-label" fill="#FFFFFF">DITEMUKAN</text>
+    <rect x="122" y="18" width="130" height="26" rx="13" fill="#4F46E5"/>
+    <text x="134" y="35" class="font-label" fill="#FFFFFF">★ Smart Match 95%</text>
+
+    <!-- Content -->
+    <text x="24" y="226" class="font-title" font-size="16">Jam Tangan Digital Hitam Silikon</text>
+    <text x="24" y="250" class="font-sub" font-size="12">Sangat cocok dengan laporan Farhan (XI RPL 1).</text>
+    <text x="24" y="268" class="font-sub" font-size="12">Ditemukan di wastafel toilet lantai 2 barat.</text>
+
+    <line x1="24" y1="298" x2="402" y2="298" stroke="#F1F5F9" stroke-width="1"/>
+    <text x="24" y="332" class="font-sub" font-size="11">📍 Ruang Admin</text>
+    <text x="320" y="332" class="font-label" fill="#4F46E5">1 Klaim Masuk</text>
+  </g>
+</svg>
