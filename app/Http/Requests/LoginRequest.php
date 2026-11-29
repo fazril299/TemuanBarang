@@ -14,8 +14,7 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nis' => ['required_without:email', 'nullable', 'string', 'max:255'],
-            'email' => ['required_without:nis', 'nullable', 'string', 'max:255'],
+            'nis' => ['required', 'string', 'max:255'],
             'password' => ['required', 'string'],
             'remember' => ['nullable', 'boolean'],
         ];
@@ -24,7 +23,7 @@ class LoginRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'nis.required_without' => 'NIS wajib diisi untuk masuk.',
+            'nis.required' => 'NIS wajib diisi untuk masuk.',
             'password.required' => 'Kata sandi wajib diisi.',
         ];
     }

@@ -14,14 +14,14 @@ use Illuminate\Validation\ValidationException;
 class AuthService
 {
     /**
-     * Memproses login menggunakan NIS (atau email jika diisi) dengan proteksi rate-limiting (5x/menit).
+     * Memproses login menggunakan NIS dengan proteksi rate-limiting (5x/menit).
      *
      * @throws ValidationException
      */
     public function attemptLogin(array $credentials, bool $remember = false): bool
     {
-        $identifier = trim((string) ($credentials['nis'] ?? $credentials['email'] ?? ''));
-        $throttleKey = Str::transliterate(Str::lower($identifier).'|'.request()->ip());
+        $nis = trim((string) ($credentials['nis'] ?? ''));
+        $throttleKey = Str::transliterate(Str::lower($nis).'|'.request()->ip());
 
         if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
             $seconds = RateLimiter::availableIn($throttleKey);
@@ -31,9 +31,7 @@ class AuthService
             ]);
         }
 
-        $authField = str_contains($identifier, '@') ? 'email' : 'nis';
-
-        if (! Auth::attempt([$authField => $identifier, 'password' => $credentials['password']], $remember)) {
+        if (! Auth::attempt(['nis' => $nis, 'password' => $credentials['password']], $remember)) {
             RateLimiter::hit($throttleKey, 60);
 
             return false;

@@ -18,12 +18,12 @@ class AuthController extends Controller
 
     public function login(LoginRequest $request): RedirectResponse
     {
-        $credentials = $request->only('nis', 'email', 'password');
+        $credentials = $request->only('nis', 'password');
         $remember = $request->boolean('remember');
 
         if (! $this->authService->attemptLogin($credentials, $remember)) {
             return back()
-                ->withInput($request->only('nis', 'email'))
+                ->withInput($request->only('nis'))
                 ->withErrors(['nis' => 'NIS atau kata sandi tidak sesuai.']);
         }
 
