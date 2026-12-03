@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+// tabel loss_analytics (rekap bulanan kategori/ruangan) -> diupdate & dibaca DisposalAnalyticsService
 #[Fillable([
     'category_id',
     'room_id',
@@ -25,11 +26,13 @@ class LossAnalytic extends Model
         ];
     }
 
+    // Kategori barang yang direkap
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
 
+    // Ruangan lokasi kejadian yang direkap
     public function room(): BelongsTo
     {
         return $this->belongsTo(Room::class);

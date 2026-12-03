@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+// form dr halaman/masuk.blade.php -> dipake AuthController@login lalu dikirim ke AuthService.php
 class LoginRequest extends FormRequest
 {
     public function authorize(): bool
@@ -20,6 +21,7 @@ class LoginRequest extends FormRequest
         ];
     }
 
+    // Pesan error berbahasa Indonesia jika input kosong
     public function messages(): array
     {
         return [

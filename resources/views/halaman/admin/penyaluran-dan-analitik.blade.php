@@ -1,4 +1,5 @@
-@extends('layouts.app')
+{{-- Halaman Admin: Penyaluran & Analitik (/admin/analitik-penyaluran) -> Admin\AnalyticsDisposalController@index --}}
+@extends('layouts.utama')
 
 @section('title', 'Analitik Hotspot & Penyaluran Barang — TemuBarang')
 

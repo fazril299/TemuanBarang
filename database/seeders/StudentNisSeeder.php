@@ -5,11 +5,6 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
-/**
- * Mendaftarkan seluruh 646 akun siswa berdasarkan daftar NIS dari folder Drive 2025-2026
- * langsung ke tabel `users` dengan format email `<NIS>@gmail.com` dan password `<NIS>`.
- * NIS `12511079` ditetapkan sebagai akun Admin Lost & Found.
- */
 class StudentNisSeeder extends Seeder
 {
     public const ADMIN_NIS = '12511079';

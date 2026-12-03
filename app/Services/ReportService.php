@@ -15,17 +15,11 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
-/**
- * Menangani seluruh logika inti Pelaporan Barang (Lost & Found),
- * Multi-Foto (ReportPhotos), Smart Matching, dan Audit Trail (ReportHistories).
- */
 class ReportService
 {
-    /**
-     * Mengambil data metrik ringkasan untuk halaman beranda.
-     */
     public function getHomeStatistics(): array
     {
+        // dipanggil HomeController@index -> itung 4 angka ringkasan dari Model Report.php & Claim.php
         return [
             'active_reports' => Report::whereIn('status', ['published', 'claimed'])->count(),
             'secured_found' => Report::where('type', 'found')->whereIn('status', ['published', 'claimed'])->count(),
@@ -34,11 +28,9 @@ class ReportService
         ];
     }
 
-    /**
-     * Mencari dan memfilter daftar laporan yang sudah dipublikasikan/aktif.
-     */
     public function searchPublicReports(array $filters = [], int $perPage = 9): LengthAwarePaginator
     {
+        // dipanggil HomeController@index & ReportController@index -> ambil laporan dari Report.php + relasinya
         return Report::with(['category', 'room', 'primaryPhoto', 'photos', 'user'])
             ->whereIn('status', ['published', 'claimed', 'returned'])
             ->when(! empty($filters['type']), fn ($q) => $q->where('type', $filters['type']))
@@ -59,17 +51,14 @@ class ReportService
             ->withQueryString();
     }
 
-    /**
-     * Membuat laporan baru beserta penyimpanan multi-foto dan sinkronisasi statistik ruangan/kategori.
-     *
-     * @param  array<int, UploadedFile>  $photos
-     */
     public function createReport(User $user, array $data, array $photos = []): Report
     {
+        // dipanggil ReportController@store (lolos StoreReportRequest.php) -> dibungkus DB::transaction biar aman semua
         return DB::transaction(function () use ($user, $data, $photos) {
-            // Admin langsung menerbitkan laporan, user biasa berstatus pending verifikasi admin
+            // cek role di User.php: admin langsung published, siswa jadi pending dulu
             $initialStatus = $user->isAdmin() ? 'published' : 'pending';
 
+            // kalo buat temuan dari laporan hilang, cari laporan hilang asalnya pake unique_code
             $linkedLostReport = null;
             if (! empty($data['linked_report_code']) && $data['type'] === 'found') {
                 $linkedLostReport = Report::where('unique_code', $data['linked_report_code'])
@@ -77,6 +66,7 @@ class ReportService
                     ->first();
             }
 
+            // simpan ke table reports lewat Model Report.php (otomatis dapet UUID unique_code)
             $report = Report::create([
                 'linked_report_id' => $linkedLostReport?->id,
                 'user_id' => $user->id,
@@ -91,9 +81,11 @@ class ReportService
                 'status' => $initialStatus,
             ]);
 
+            // simpan foto ke Model ReportPhoto.php & tambah counter ke Category.php + Room.php
             $this->storeReportPhotos($report, $photos, (int) ($data['primary_photo_index'] ?? 0));
             $this->recordCategoryAndRoomMetrics($report);
 
+            // catat log status awal ke Model ReportHistory.php
             ReportHistory::create([
                 'report_id' => $report->id,
                 'changed_by_user_id' => $user->id,
@@ -118,12 +110,9 @@ class ReportService
         });
     }
 
-    /**
-     * Memperbarui status verifikasi laporan oleh Admin (misal: pending -> published / rejected)
-     * dan otomatis mencatat riwayat ke ReportHistories.
-     */
     public function updateStatus(Report $report, User $admin, string $newStatus, ?string $note = null): Report
     {
+        // dipanggil DashboardController@verifyReport -> update status di Report.php + catat ke ReportHistory.php
         return DB::transaction(function () use ($report, $admin, $newStatus, $note) {
             $oldStatus = $report->status;
 
@@ -141,11 +130,9 @@ class ReportService
         });
     }
 
-    /**
-     * Memperbarui detail laporan oleh pemilik atau Admin dan mencatat perubahan ke ReportHistories.
-     */
     public function updateReport(Report $report, User $actor, array $data): Report
     {
+        // dipanggil ReportController@update (lolos UpdateReportRequest.php) -> update Report.php + catat ke ReportHistory.php
         return DB::transaction(function () use ($report, $actor, $data) {
             $report->update([
                 'category_id' => $data['category_id'],
@@ -169,11 +156,9 @@ class ReportService
         });
     }
 
-    /**
-     * Menghapus laporan beserta foto lokalnya (jika bukan foto eksternal) dan menyelaraskan counter.
-     */
     public function deleteReport(Report $report): void
     {
+        // dipanggil ReportController@destroy -> hapus foto di storage, kurangi counter Category/Room, lalu hapus Report.php
         DB::transaction(function () use ($report) {
             foreach ($report->photos as $photo) {
                 if (! str_starts_with($photo->photo_path, 'http')) {
@@ -192,12 +177,9 @@ class ReportService
         });
     }
 
-    /**
-     * Algoritma Smart Matching: Mencari kandidat laporan lawan (lost <-> found)
-     * yang paling relevan berdasarkan kategori, ruangan, kata kunci nama, dan kedekatan tanggal.
-     */
     public function findSmartMatches(Report $report, int $limit = 3): Collection
     {
+        // dipanggil ReportController@show -> cari laporan lawan (lost <-> found) di Model Report.php & hitung skor miripnya
         $oppositeType = $report->type === 'lost' ? 'found' : 'lost';
         $keywords = collect(explode(' ', strtolower($report->item_name)))
             ->filter(fn ($w) => strlen($w) >= 3)

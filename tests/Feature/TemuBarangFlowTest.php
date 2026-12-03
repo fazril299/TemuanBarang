@@ -556,4 +556,67 @@ class TemuBarangFlowTest extends TestCase
             ->assertSee('SUDAH DIAMBIL')
             ->assertSee('Diambil langsung di Ruang BK.');
     }
+
+    public function test_authenticated_user_can_open_clickable_profile_and_update_profile_and_password(): void
+    {
+        $this->get(route('profile.show'))->assertRedirect(route('login'));
+
+        $student = User::factory()->create([
+            'nis' => '12510999',
+            'name' => 'Siswa 12510999',
+            'email' => '12510999@gmail.com',
+            'password' => '12510999',
+            'role' => 'user',
+            'identity_label' => 'Siswa 2025-2026 • NIS 12510999',
+        ]);
+
+        // Navbar menampilkan link profil yang bisa diklik
+        $this->actingAs($student)->get(route('home'))
+            ->assertStatus(200)
+            ->assertSee(route('profile.show'), false);
+
+        // Halaman profil tampil dengan identitas NIS terdaftar
+        $this->actingAs($student)->get(route('profile.show'))
+            ->assertStatus(200)
+            ->assertSee('Siswa 12510999')
+            ->assertSee('12510999')
+            ->assertSee('12510999@gmail.com');
+
+        // Update nama & nomor HP; percobaan mengubah nis/role/email tidak berpengaruh
+        $this->actingAs($student)->put(route('profile.update'), [
+            'name' => 'Gabriel Siswa XI PPLG',
+            'phone' => '081234567890',
+            'nis' => '99999999',
+            'role' => 'admin',
+            'email' => 'hacker@example.com',
+        ])->assertSessionHasNoErrors();
+
+        $fresh = $student->fresh();
+        $this->assertEquals('Gabriel Siswa XI PPLG', $fresh->name);
+        $this->assertEquals('081234567890', $fresh->phone);
+        $this->assertEquals('12510999', $fresh->nis);
+        $this->assertEquals('user', $fresh->role);
+        $this->assertEquals('12510999@gmail.com', $fresh->email);
+
+        // Password salah ditolak
+        $this->actingAs($student)->put(route('profile.password'), [
+            'current_password' => 'salah-banget',
+            'password' => 'passwordbaru123',
+            'password_confirmation' => 'passwordbaru123',
+        ])->assertSessionHasErrors('current_password');
+
+        // Ubah password berhasil dan bisa dipakai login ulang
+        $this->actingAs($student)->put(route('profile.password'), [
+            'current_password' => '12510999',
+            'password' => 'passwordbaru123',
+            'password_confirmation' => 'passwordbaru123',
+        ])->assertSessionHasNoErrors();
+
+        auth()->logout();
+
+        $this->post('/login', [
+            'nis' => '12510999',
+            'password' => 'passwordbaru123',
+        ])->assertRedirect(route('home'));
+    }
 }

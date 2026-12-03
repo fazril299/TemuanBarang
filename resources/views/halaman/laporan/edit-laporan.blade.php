@@ -1,4 +1,5 @@
-@extends('layouts.app')
+{{-- Halaman Form Edit Laporan (/laporan/{id}/edit) -> ReportController@edit --}}
+@extends('layouts.utama')
 
 @section('title', 'Edit Laporan — TemuBarang')
 

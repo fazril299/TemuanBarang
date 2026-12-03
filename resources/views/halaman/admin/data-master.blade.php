@@ -1,4 +1,5 @@
-@extends('layouts.app')
+{{-- Halaman Admin: Data Master Kategori & Ruangan (/admin/data-master) -> Admin\MasterDataController@index --}}
+@extends('layouts.utama')
 
 @section('title', 'CRUD Data Master — TemuBarang SMK Wikrama')
 

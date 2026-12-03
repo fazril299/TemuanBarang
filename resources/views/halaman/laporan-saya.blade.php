@@ -1,4 +1,5 @@
-@extends('layouts.app')
+{{-- Halaman Laporan Saya & Pelacakan Klaim (/aktivitas-saya) -> ClaimController@myActivities --}}
+@extends('layouts.utama')
 
 @section('title', 'Aktivitas Saya — TemuBarang')
 
@@ -35,7 +36,7 @@
                             Diajukan {{ $claim->created_at->format('d M Y, H:i') }} WIB • Kategori: {{ $claim->report->category?->name }}
                         </p>
                     </div>
-                    <x-status-badge :status="$claim->itemReturn ? 'returned' : $claim->status" />
+                    <x-badge-status :status="$claim->itemReturn ? 'returned' : $claim->status" />
                 </div>
 
                 @if ($claim->itemReturn)
@@ -128,7 +129,7 @@
         @else
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach ($myReports as $report)
-                    <x-item-card :report="$report" />
+                    <x-kartu-barang :report="$report" />
                 @endforeach
             </div>
         @endif

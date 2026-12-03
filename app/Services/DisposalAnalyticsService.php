@@ -13,17 +13,11 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 
-/**
- * Menangani Analitik Hotspot (Barang Paling Sering Hilang & Ruangan Rawan)
- * serta pengelolaan Barang Tak Bertuan yang Disalurkan / Didonasikan / Dibuang (ItemDisposals).
- */
 class DisposalAnalyticsService
 {
-    /**
-     * Mengambil ranking jenis barang yang paling sering hilang beserta persentasenya.
-     */
     public function getTopLostCategories(): Collection
     {
+        // dipanggil AnalyticsDisposalController@index -> ambil ranking kategori dari Model Category.php
         $categories = Category::orderByDesc('lost_count')->get();
         $totalLost = max(1, $categories->sum('lost_count'));
 
@@ -34,11 +28,9 @@ class DisposalAnalyticsService
         });
     }
 
-    /**
-     * Mengambil ranking ruangan yang paling sering terjadi kehilangan maupun temuan.
-     */
     public function getHotspotRooms(): Collection
     {
+        // dipanggil AnalyticsDisposalController@index -> ambil ranking ruangan rawan dari Model Room.php
         return Room::orderByRaw('(lost_count + found_count) DESC')->get()->map(function (Room $room) {
             $room->total_cases = $room->lost_count + $room->found_count;
 
@@ -46,11 +38,9 @@ class DisposalAnalyticsService
         });
     }
 
-    /**
-     * Mengambil daftar barang temuan aktif yang memenuhi kriteria untuk disalurkan / didonasikan.
-     */
     public function getEligibleUnclaimedReports(): Collection
     {
+        // dipanggil AnalyticsDisposalController@index -> ambil barang temuan published dari Report.php
         return Report::with(['category', 'room'])
             ->where('type', 'found')
             ->where('status', 'published')
@@ -58,21 +48,18 @@ class DisposalAnalyticsService
             ->get();
     }
 
-    /**
-     * Mengambil riwayat barang yang telah disalurkan, didonasikan, atau dibuang.
-     */
     public function getDisposalHistory(): Collection
     {
+        // dipanggil AnalyticsDisposalController@index -> ambil riwayat penyaluran dari Model ItemDisposal.php
         return ItemDisposal::with(['report.category'])
             ->latest('created_at')
             ->get();
     }
 
-    /**
-     * Mengeksekusi penyaluran/donasi/pemusnahan barang tak bertuan dan memperbarui analitik.
-     */
     public function recordDisposal(Report $report, User $admin, array $data): ItemDisposal
     {
+        // dipanggil AnalyticsDisposalController@storeDisposal (lolos StoreDisposalRequest.php)
+        // simpan ke ItemDisposal.php, update Report.php -> ReportHistory.php -> tambah total_unclaimed di LossAnalytic.php
         if ($report->type !== 'found') {
             throw new InvalidArgumentException('Hanya barang temuan yang dapat disalurkan atau dimusnahkan.');
         }

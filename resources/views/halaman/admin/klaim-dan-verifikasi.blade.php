@@ -1,4 +1,5 @@
-@extends('layouts.app')
+{{-- Halaman Admin: Klaim & Verifikasi (/admin/dashboard) -> Admin\DashboardController@index --}}
+@extends('layouts.utama')
 
 @section('title', 'Ruang Admin — TemuBarang SMK Wikrama')
 
@@ -76,7 +77,7 @@
                     <div class="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs">
                         <div class="space-y-1">
                             <div class="flex items-center gap-2">
-                                <x-status-badge :status="$rep->type" />
+                                <x-badge-status :status="$rep->type" />
                                 <span class="font-bold text-forest text-sm">{{ $rep->item_name }}</span>
                             </div>
                             <p class="text-sage">
@@ -170,7 +171,7 @@
                                         DISETUJUI • BELUM DIAMBIL
                                     </span>
                                 @else
-                                    <x-status-badge :status="$claim->status" />
+                                    <x-badge-status :status="$claim->status" />
                                 @endif
                             </td>
                             <td class="py-4 px-5 text-right space-y-2">

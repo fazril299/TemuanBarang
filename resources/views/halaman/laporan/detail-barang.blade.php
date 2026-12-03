@@ -1,4 +1,5 @@
-@extends('layouts.app')
+{{-- Halaman Detail Barang, Smart Matching & Klaim (/laporan/{id}) -> ReportController@show --}}
+@extends('layouts.utama')
 
 @section('title', $report->item_name . ' — TemuBarang')
 
@@ -17,7 +18,7 @@
                 <h1 class="text-2xl md:text-3xl font-bold text-forest">{{ $report->item_name }}</h1>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-                <x-status-badge :status="$report->status" :type="$report->type" />
+                <x-badge-status :status="$report->status" :type="$report->type" />
                 @if ($report->status === 'returned')
                     <span class="inline-flex items-center px-2.5 py-1 rounded text-[10px] font-bold tracking-wide uppercase bg-forest text-white">
                         SUDAH DIAMBIL
@@ -217,7 +218,7 @@
                         <div class="p-4 rounded-md bg-linen border border-warmborder space-y-2 text-xs">
                             <div class="flex items-center justify-between">
                                 <span class="font-bold text-forest">Status Klaim Anda:</span>
-                                <x-status-badge :status="$myClaim->status" />
+                                <x-badge-status :status="$myClaim->status" />
                             </div>
                             <p class="text-sage text-[11px]">Ciri yang dikirim: "{{ $myClaim->ownership_description }}"</p>
                             <a href="{{ route('my.activities') }}" class="inline-block font-semibold text-terracotta hover:underline pt-1">

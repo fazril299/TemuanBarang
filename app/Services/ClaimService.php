@@ -11,16 +11,11 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 
-/**
- * Menangani seluruh logika Klaim Kepemilikan (Claims) dan Audit Trail (ClaimHistories).
- */
 class ClaimService
 {
-    /**
-     * Mengajukan klaim kepemilikan atas barang temuan yang berstatus published.
-     */
     public function submitClaim(Report $report, User $user, array $data, ?UploadedFile $proofPhoto = null): Claim
     {
+        // dipanggil ClaimController@store (lolos StoreClaimRequest.php)
         if ($report->type !== 'found') {
             throw new InvalidArgumentException('Klaim hanya dapat diajukan pada laporan barang temuan.');
         }
@@ -29,10 +24,12 @@ class ClaimService
             throw new InvalidArgumentException('Barang ini sudah tidak tersedia untuk diklaim.');
         }
 
+        // gaboleh klaim barang temuannya sendiri
         if ($user->id === $report->user_id) {
             throw new InvalidArgumentException('Anda tidak dapat mengeklaim barang temuan yang Anda laporkan sendiri.');
         }
 
+        // cek relasi linkedLostReport() di Report.php -> kalo nyambung ke laporan hilang asal, cuma pemilik asalnya yg boleh klaim
         $report->loadMissing('linkedLostReport');
 
         if ($report->linkedLostReport && $user->id !== $report->linkedLostReport->user_id) {
@@ -45,6 +42,7 @@ class ClaimService
                 $photoPath = 'storage/'.$proofPhoto->store('claims', 'public');
             }
 
+            // simpan ke Model Claim.php, catat log ke ClaimHistory.php, lalu ubah status Report.php jadi 'claimed'
             $claim = Claim::create([
                 'report_id' => $report->id,
                 'user_id' => $user->id,
@@ -78,11 +76,9 @@ class ClaimService
         });
     }
 
-    /**
-     * Memutuskan klaim oleh Admin (approved / rejected) dan mencatat ke ClaimHistories.
-     */
     public function reviewClaim(Claim $claim, User $admin, string $decision, ?string $note = null): Claim
     {
+        // dipanggil DashboardController@reviewClaim -> ubah status di Claim.php + catat audit ke ClaimHistory.php
         if (! in_array($decision, ['approved', 'rejected'], true)) {
             throw new InvalidArgumentException('Keputusan klaim tidak valid.');
         }

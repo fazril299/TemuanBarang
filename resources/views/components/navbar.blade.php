@@ -88,15 +88,19 @@
         {{-- Right Auth / User Pill --}}
         <div class="flex items-center gap-3 shrink-0">
             @auth
-                <div class="flex items-center gap-2.5">
-                    <div class="w-7 h-7 rounded-full bg-forest text-white text-[11px] font-semibold flex items-center justify-center">
+                <a href="{{ route('profile.show') }}"
+                   title="Lihat &amp; kelola profil"
+                   class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg transition-colors {{ request()->routeIs('profile.*') ? 'bg-linen ring-1 ring-warmborder' : 'hover:bg-linen' }}">
+                    <div class="w-7 h-7 rounded-full bg-forest text-white text-[11px] font-semibold flex items-center justify-center shrink-0">
                         {{ strtoupper(substr($user->name, 0, 1)) }}
                     </div>
                     <div class="hidden sm:block text-left leading-tight">
                         <p class="text-xs font-semibold text-forest">{{ $user->name }}</p>
-                        <p class="text-[10px] text-sage">{{ $user->identity_label ?? ucfirst($user->role) }}</p>
+                        <p class="text-[10px] text-sage">
+                            {{ $user->identity_label ?? ($user->nis ? ucfirst($user->role) . ' • NIS ' . $user->nis : ucfirst($user->role)) }}
+                        </p>
                     </div>
-                </div>
+                </a>
                 <form action="{{ route('logout') }}" method="POST" class="inline">
                     @csrf
                     <button type="submit" class="ml-1 px-3 py-1.5 rounded-md border border-warmborder text-[11px] font-medium text-sage hover:text-forest hover:bg-linen transition-colors cursor-pointer">

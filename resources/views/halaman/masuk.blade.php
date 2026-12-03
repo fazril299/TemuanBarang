@@ -1,4 +1,5 @@
-@extends('layouts.app')
+{{-- Halaman Masuk (/login) -> AuthController@showLogin --}}
+@extends('layouts.utama')
 
 @section('title', 'Masuk — TemuBarang SMK Wikrama')
 

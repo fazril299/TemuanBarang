@@ -1,3 +1,4 @@
+{{-- Komponen Kartu Barang: dipakai di Beranda, Barang Hilang/Temuan, dan Laporan Saya --}}
 @props(['report'])
 
 @php
@@ -28,7 +29,7 @@
         @endif
 
         <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 pr-3">
-            <x-status-badge :status="$report->status" :type="$report->type" />
+            <x-badge-status :status="$report->status" :type="$report->type" />
             @if ($report->status === 'returned')
                 <span class="inline-flex items-center px-2.5 py-1 rounded text-[10px] font-bold tracking-wide uppercase bg-forest text-white">
                     SUDAH DIAMBIL

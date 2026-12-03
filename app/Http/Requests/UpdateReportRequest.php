@@ -4,8 +4,10 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+// form dr halaman/laporan/edit-laporan.blade.php -> dipake ReportController@update lalu ke ReportService@updateReport
 class UpdateReportRequest extends FormRequest
 {
+    // cek izin edit ke ReportPolicy@update
     public function authorize(): bool
     {
         $report = $this->route('report');

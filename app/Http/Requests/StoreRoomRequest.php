@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+// form tambah ruangan di halaman/admin/data-master.blade.php -> dipake MasterDataController@storeRoom -> MasterDataService@createRoom
 class StoreRoomRequest extends FormRequest
 {
     public function authorize(): bool

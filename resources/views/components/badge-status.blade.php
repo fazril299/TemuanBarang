@@ -1,3 +1,4 @@
+{{-- Komponen Badge Status: menampilkan label status BELUM DIAMBIL / SUDAH DIAMBIL / PENDING / dll --}}
 @props(['status', 'type' => null])
 
 @php

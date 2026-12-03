@@ -14,7 +14,8 @@
     <x-navbar />
 
     {{-- Flash Notifications --}}
-    @if (session('success') || $errors->any())
+    {{-- session itu buat --}}
+    @if (session('success') || $errors->any()) 
         <div class="max-w-7xl w-full mx-auto px-6 md:px-12 pt-5">
             @if (session('success'))
                 <div class="bg-wikrama border border-wikrama-gold/30 text-wikrama-dark px-4 py-3 rounded-lg text-xs font-semibold flex items-center justify-between">

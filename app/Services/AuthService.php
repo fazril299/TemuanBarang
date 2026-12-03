@@ -7,22 +7,15 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
-/**
- * Menangani seluruh logika autentikasi pengguna berbasis NIS
- * beserta proteksi Brute-Force (Rate Limiting) sesuai standar Secure Coding SSDLC.
- */
 class AuthService
 {
-    /**
-     * Memproses login menggunakan NIS dengan proteksi rate-limiting (5x/menit).
-     *
-     * @throws ValidationException
-     */
     public function attemptLogin(array $credentials, bool $remember = false): bool
     {
+        // dipanggil AuthController@login (input udah divalidasi LoginRequest.php)
         $nis = trim((string) ($credentials['nis'] ?? ''));
         $throttleKey = Str::transliterate(Str::lower($nis).'|'.request()->ip());
 
+        // cek udah gagal 5x belum dalam 60 detik (kalo udah, blokir sementara)
         if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
             $seconds = RateLimiter::availableIn($throttleKey);
 
@@ -31,23 +24,23 @@ class AuthService
             ]);
         }
 
+        // cocokin NIS & password ke table users (Model User.php)
         if (! Auth::attempt(['nis' => $nis, 'password' => $credentials['password']], $remember)) {
             RateLimiter::hit($throttleKey, 60);
 
             return false;
         }
 
+        // login sukses: hapus hitungan gagal & bikin session baru
         RateLimiter::clear($throttleKey);
         request()->session()->regenerate();
 
         return true;
     }
 
-    /**
-     * Mengakhiri sesi pengguna dengan aman.
-     */
     public function logout(): void
     {
+        // dipanggil AuthController@logout -> hapus session login user
         Auth::logout();
         request()->session()->invalidate();
         request()->session()->regenerateToken();

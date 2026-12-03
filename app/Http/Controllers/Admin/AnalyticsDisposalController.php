@@ -16,12 +16,14 @@ class AnalyticsDisposalController extends Controller
 
     public function index(): View
     {
+        // panggil DisposalAnalyticsService.php buat ambil data ranking & riwayat penyaluran
         $topCategories = $this->analyticsService->getTopLostCategories();
         $hotspotRooms = $this->analyticsService->getHotspotRooms();
         $eligibleReports = $this->analyticsService->getEligibleUnclaimedReports();
         $disposalHistory = $this->analyticsService->getDisposalHistory();
 
-        return view('pages.admin.analytics-disposal', compact(
+        // kirim ke view resources/views/halaman/admin/penyaluran-dan-analitik.blade.php
+        return view('halaman.admin.penyaluran-dan-analitik', compact(
             'topCategories',
             'hotspotRooms',
             'eligibleReports',
@@ -31,9 +33,11 @@ class AnalyticsDisposalController extends Controller
 
     public function storeDisposal(StoreDisposalRequest $request): RedirectResponse
     {
+        // input divalidasi StoreDisposalRequest.php -> cari barangnya di Model Report.php
         $report = Report::findOrFail($request->validated('report_id'));
 
         try {
+            // catat penyaluran lewat DisposalAnalyticsService@recordDisposal
             $this->analyticsService->recordDisposal(
                 $report,
                 $request->user(),

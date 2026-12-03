@@ -1,4 +1,5 @@
-@extends('layouts.app')
+{{-- Halaman Form Buat Laporan (/laporan/buat) -> ReportController@create --}}
+@extends('layouts.utama')
 
 @section('title', 'Buat Laporan — TemuBarang')
 

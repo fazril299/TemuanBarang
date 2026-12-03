@@ -11,17 +11,11 @@ use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 
-/**
- * Menangani Berita Acara Serah Terima Fisik Barang (Tabel Returns)
- * beserta penutupan status laporan dan klaim saingan secara otomatis.
- */
 class ReturnService
 {
-    /**
-     * Mencatat serah-terima barang yang klaimnya sudah disetujui.
-     */
     public function recordHandover(Claim $claim, User $admin, array $data): ItemReturn
     {
+        // dipanggil DashboardController@recordReturn (lolos StoreReturnRequest.php) & recordDirectHandover di bawah
         if ($claim->status !== 'approved') {
             throw new InvalidArgumentException('Serah terima hanya dapat dicatat untuk klaim yang berstatus approved.');
         }
@@ -31,6 +25,7 @@ class ReturnService
         }
 
         return DB::transaction(function () use ($claim, $admin, $data) {
+            // simpan berita acara serah terima ke Model ItemReturn.php (table returns)
             $itemReturn = ItemReturn::create([
                 'claim_id' => $claim->id,
                 'returned_by_user_id' => $data['returned_by_user_id'] ?? $admin->id,
@@ -39,7 +34,7 @@ class ReturnService
                 'notes' => $data['notes'] ?? null,
             ]);
 
-            // Update status laporan menjadi returned dan catat riwayat
+            // ubah status barang di Report.php jadi 'returned' + catat ke ReportHistory.php
             $report = $claim->report->loadMissing('linkedLostReport');
             $oldReportStatus = $report->status;
             $report->update(['status' => 'returned']);
@@ -88,11 +83,9 @@ class ReturnService
         });
     }
 
-    /**
-     * Mencatat serah-terima langsung di Ruang Admin BK berdasarkan NIS pemilik (tanpa pengajuan klaim online terlebih dahulu).
-     */
     public function recordDirectHandover(Report $report, User $admin, User $receiver, array $data): ItemReturn
     {
+        // dipanggil DashboardController@recordDirectReturn (ambil barang langsung via NIS di Ruang BK)
         if ($report->type !== 'found') {
             throw new InvalidArgumentException('Serah terima langsung hanya untuk laporan barang temuan.');
         }

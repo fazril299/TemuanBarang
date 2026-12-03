@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+// tabel returns (berita acara serah terima) -> dibuat lewat ReturnService, dibaca ProfileService, ClaimController & DashboardController
 #[Table('returns')]
 #[Fillable([
     'claim_id',
@@ -29,16 +30,19 @@ class ItemReturn extends Model
         ];
     }
 
+    // Klaim yang sudah diselesaikan serah terimanya
     public function claim(): BelongsTo
     {
         return $this->belongsTo(Claim::class);
     }
 
+    // Petugas Admin BK yang menyerahkan barang
     public function returnedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'returned_by_user_id');
     }
 
+    // Siswa/Guru pemilik yang menerima barang
     public function receivedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'received_by_user_id');

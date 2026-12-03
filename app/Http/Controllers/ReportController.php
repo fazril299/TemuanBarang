@@ -19,33 +19,40 @@ class ReportController extends Controller
 
     public function index(Request $request): View
     {
+        // panggil ReportService@searchPublicReports buat filter & paginasi laporan
         $reports = $this->reportService->searchPublicReports(
             $request->only(['type', 'category_id', 'room_id', 'status', 'q']),
             9
         );
+        // ambil daftar kategori & ruangan buat dropdown filter dari Model Category.php & Room.php
         $categories = Category::orderBy('name')->get();
         $rooms = Room::orderBy('name')->get();
 
-        return view('pages.reports.index', compact('reports', 'categories', 'rooms'));
+        // lempar ke view resources/views/halaman/laporan/barang-hilang-temuan.blade.php
+        return view('halaman.laporan.barang-hilang-temuan', compact('reports', 'categories', 'rooms'));
     }
 
     public function create(Request $request): View
     {
+        // tentuin tab awal 'lost' atau 'found' dari URL ?type=
         $defaultType = in_array($request->query('type'), ['lost', 'found'], true)
             ? $request->query('type')
             : 'lost';
 
         $categories = Category::orderBy('name')->get();
         $rooms = Room::orderBy('name')->get();
+        // kalo klik '+ Laporkan Penemuan Barang' dari detail barang hilang, ambil data asalnya dari Model Report.php
         $sourceReport = $request->filled('from_report')
             ? Report::where('type', 'lost')->find($request->integer('from_report'))
             : null;
 
-        return view('pages.reports.create', compact('defaultType', 'categories', 'rooms', 'sourceReport'));
+        // lempar ke view resources/views/halaman/laporan/buat-laporan.blade.php
+        return view('halaman.laporan.buat-laporan', compact('defaultType', 'categories', 'rooms', 'sourceReport'));
     }
 
     public function store(StoreReportRequest $request): RedirectResponse
     {
+        // input divalidasi dulu di StoreReportRequest.php -> kirim ke ReportService@createReport
         $report = $this->reportService->createReport(
             $request->user(),
             $request->validated(),
@@ -56,28 +63,32 @@ class ReportController extends Controller
             ? 'Laporan berhasil dibuat dan langsung dipublikasikan.'
             : 'Laporan berhasil dikirim dan menunggu verifikasi Admin.';
 
+        // arahin ke route reports.show (detail-barang.blade.php)
         return redirect()->route('reports.show', $report)->with('success', $message);
     }
 
     public function show(Report $report): View
     {
+        // cek hak akses lihat di ReportPolicy.php@view (kalo masih pending cuma pemilik/admin yang boleh lihat)
         Gate::authorize('view', $report);
 
         $report->load(['category', 'room', 'user', 'linkedLostReport.user:id,name,nis', 'photos', 'histories.changedBy']);
+        // panggil ReportService@findSmartMatches buat cari 3 rekomendasi barang yang mirip
         $smartMatches = $this->reportService->findSmartMatches($report, 3);
 
-        // Hanya tampilkan klaim milik user yang sedang login (privasi terjaga)
+        // ambil klaim milik user yang lagi login aja dari relasi claims() di Report.php
         $myClaim = auth()->check()
             ? $report->claims()->with('histories.changedBy')->where('user_id', auth()->id())->latest()->first()
             : null;
 
-        // Tampilkan identitas + NIS pengklaim & status ambil (Belum/Sudah Diambil) ke publik jika sudah disetujui Admin
+        // kalo udah di-ACC admin, ambil nama & NIS pengklaim + bukti serah terima (itemReturn)
         $approvedClaim = $report->claims()
             ->with(['user:id,name,nis', 'itemReturn.returnedBy:id,name'])
             ->where('status', 'approved')
             ->latest()
             ->first();
 
+        // kalo ini laporan hilang, cek apakah udah ada laporan temuan yang nyambung lewat linkedFoundReports()
         $linkedFoundReport = $report->type === 'lost'
             ? $report->linkedFoundReports()
                 ->with([
@@ -89,21 +100,25 @@ class ReportController extends Controller
                 ->first()
             : null;
 
-        return view('pages.reports.show', compact('report', 'smartMatches', 'myClaim', 'approvedClaim', 'linkedFoundReport'));
+        // lempar semua data ke view resources/views/halaman/laporan/detail-barang.blade.php
+        return view('halaman.laporan.detail-barang', compact('report', 'smartMatches', 'myClaim', 'approvedClaim', 'linkedFoundReport'));
     }
 
     public function edit(Report $report): View
     {
+        // cek izin edit di ReportPolicy.php@update
         Gate::authorize('update', $report);
 
         $categories = Category::orderBy('name')->get();
         $rooms = Room::orderBy('name')->get();
 
-        return view('pages.reports.edit', compact('report', 'categories', 'rooms'));
+        // lempar ke view resources/views/halaman/laporan/edit-laporan.blade.php
+        return view('halaman.laporan.edit-laporan', compact('report', 'categories', 'rooms'));
     }
 
     public function update(UpdateReportRequest $request, Report $report): RedirectResponse
     {
+        // input divalidasi UpdateReportRequest.php + cek ReportPolicy.php@update -> simpan lewat ReportService@updateReport
         Gate::authorize('update', $report);
 
         $this->reportService->updateReport($report, $request->user(), $request->validated());
@@ -113,10 +128,12 @@ class ReportController extends Controller
 
     public function destroy(Report $report): RedirectResponse
     {
+        // cek izin hapus di ReportPolicy.php@delete -> hapus laporan & fotonya lewat ReportService@deleteReport
         Gate::authorize('delete', $report);
 
         $this->reportService->deleteReport($report);
 
+        // balik ke halaman Laporan Saya (routes/web.php -> my.activities)
         return redirect()->route('my.activities')->with('success', 'Laporan berhasil dihapus.');
     }
 }
